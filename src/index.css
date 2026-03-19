@@ -1,0 +1,263 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Quantum House Price Predictor — Premium Blue/Teal theme with INR */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+@layer base {
+  :root {
+    --background:      210 30% 96%;
+    --surface:         0 0% 100%;
+    --surface-raised:  0 0% 100%;
+    --foreground:      215 35% 10%;
+    --card:            0 0% 100%;
+    --card-foreground: 215 35% 10%;
+    --popover:         0 0% 100%;
+    --popover-foreground: 215 35% 10%;
+
+    /* Brand — Cyan/Teal */
+    --primary:         186 85% 38%;
+    --primary-hover:   186 85% 30%;
+    --primary-glow:    172 70% 45%;
+    --primary-foreground: 0 0% 100%;
+
+    --grad-start:      210 80% 55%;
+    --grad-end:        172 65% 40%;
+
+    --secondary:       210 25% 92%;
+    --secondary-foreground: 215 35% 10%;
+    --muted:           210 20% 92%;
+    --muted-foreground: 215 16% 48%;
+    --accent:          186 60% 94%;
+    --accent-foreground: 186 85% 28%;
+    --destructive:     0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+    --border:          210 28% 88%;
+    --input:           210 28% 88%;
+    --ring:            186 85% 38%;
+    --radius: 0.875rem;
+
+    --shadow-card:        0 0 0 1px hsl(210 28% 88%), 0 4px 6px hsl(215 35% 10% / 0.04), 0 16px 40px hsl(215 35% 10% / 0.07);
+    --shadow-glow:        0 0 40px hsl(186 85% 38% / 0.22), 0 0 80px hsl(172 65% 40% / 0.12);
+    --shadow-input-focus: 0 0 0 3px hsl(186 85% 38% / 0.18);
+    --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+
+    --sidebar-background: 210 30% 96%;
+    --sidebar-foreground: 215 35% 10%;
+    --sidebar-primary: 186 85% 38%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 186 60% 94%;
+    --sidebar-accent-foreground: 186 85% 28%;
+    --sidebar-border: 210 28% 88%;
+    --sidebar-ring: 186 85% 38%;
+  }
+
+  .dark {
+    --background:      222 35% 7%;
+    --surface:         222 32% 11%;
+    --foreground:      210 40% 96%;
+    --card:            222 32% 11%;
+    --card-foreground: 210 40% 96%;
+    --popover:         222 32% 11%;
+    --popover-foreground: 210 40% 96%;
+    --primary:         186 85% 50%;
+    --primary-hover:   186 85% 42%;
+    --primary-glow:    172 65% 52%;
+    --primary-foreground: 222 35% 7%;
+    --grad-start:      210 80% 60%;
+    --grad-end:        172 65% 48%;
+    --secondary:       222 28% 17%;
+    --secondary-foreground: 210 40% 96%;
+    --muted:           222 28% 17%;
+    --muted-foreground: 215 20% 58%;
+    --accent:          186 40% 14%;
+    --accent-foreground: 186 85% 68%;
+    --destructive:     0 62% 42%;
+    --destructive-foreground: 210 40% 96%;
+    --border:          222 28% 18%;
+    --input:           222 28% 18%;
+    --ring:            186 85% 50%;
+    --shadow-card:     0 0 0 1px hsl(222 28% 18%), 0 4px 6px hsl(0 0% 0% / 0.2), 0 16px 40px hsl(0 0% 0% / 0.3);
+    --shadow-glow:     0 0 40px hsl(186 85% 50% / 0.25), 0 0 80px hsl(172 65% 48% / 0.15);
+    --sidebar-background: 222 35% 7%;
+    --sidebar-foreground: 210 40% 96%;
+    --sidebar-primary: 186 85% 50%;
+    --sidebar-primary-foreground: 222 35% 7%;
+    --sidebar-accent: 186 40% 14%;
+    --sidebar-accent-foreground: 186 85% 68%;
+    --sidebar-border: 222 28% 18%;
+    --sidebar-ring: 186 85% 50%;
+  }
+}
+
+@layer base {
+  * { @apply border-border; }
+  body {
+    @apply bg-background text-foreground;
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+/* ── Premium Animations ──────────────────────────────────────────────────────── */
+
+@layer utilities {
+  /* Floating orb blur blobs */
+  .orb {
+    position: absolute;
+    border-radius: 9999px;
+    filter: blur(80px);
+    pointer-events: none;
+    will-change: transform;
+  }
+  .orb-1 {
+    width: 420px; height: 420px;
+    background: radial-gradient(circle, hsl(186 85% 60% / 0.18), transparent 70%);
+    animation: orb-drift-1 14s ease-in-out infinite;
+    top: -120px; left: -100px;
+  }
+  .orb-2 {
+    width: 320px; height: 320px;
+    background: radial-gradient(circle, hsl(172 65% 50% / 0.14), transparent 70%);
+    animation: orb-drift-2 18s ease-in-out infinite;
+    bottom: 60px; right: -80px;
+  }
+  .orb-3 {
+    width: 240px; height: 240px;
+    background: radial-gradient(circle, hsl(210 80% 60% / 0.12), transparent 70%);
+    animation: orb-drift-3 22s ease-in-out infinite;
+    top: 40%; left: 55%;
+  }
+
+  /* Shimmer loading effect */
+  .shimmer {
+    background: linear-gradient(
+      90deg,
+      hsl(var(--muted)) 25%,
+      hsl(var(--accent)) 50%,
+      hsl(var(--muted)) 75%
+    );
+    background-size: 200% 100%;
+    animation: shimmer 1.4s infinite;
+  }
+
+  /* Animated gradient border */
+  .glow-border {
+    position: relative;
+  }
+  .glow-border::before {
+    content: '';
+    position: absolute;
+    inset: -1px;
+    border-radius: inherit;
+    padding: 1px;
+    background: linear-gradient(
+      135deg,
+      hsl(var(--grad-start) / 0.6),
+      hsl(var(--grad-end) / 0.4),
+      hsl(var(--primary) / 0.3)
+    );
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  .glow-border:hover::before,
+  .glow-border.active::before {
+    opacity: 1;
+  }
+
+  /* Card lift on hover */
+  .card-lift {
+    transition: transform 0.25s cubic-bezier(0.25,0.1,0.25,1),
+                box-shadow 0.25s cubic-bezier(0.25,0.1,0.25,1);
+  }
+  .card-lift:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-glow), var(--shadow-card);
+  }
+
+  /* Pulse dot */
+  .pulse-dot {
+    animation: pulse-dot 2s cubic-bezier(0.4,0,0.6,1) infinite;
+  }
+
+  /* Number roll in */
+  .roll-in {
+    animation: roll-in 0.5s cubic-bezier(0.25,0.1,0.25,1) both;
+  }
+
+  /* Stagger fade */
+  .stagger-fade > * {
+    animation: fade-up-item 0.4s cubic-bezier(0.25,0.1,0.25,1) both;
+  }
+  .stagger-fade > *:nth-child(1) { animation-delay: 0ms }
+  .stagger-fade > *:nth-child(2) { animation-delay: 60ms }
+  .stagger-fade > *:nth-child(3) { animation-delay: 120ms }
+  .stagger-fade > *:nth-child(4) { animation-delay: 180ms }
+  .stagger-fade > *:nth-child(5) { animation-delay: 240ms }
+  .stagger-fade > *:nth-child(6) { animation-delay: 300ms }
+  .stagger-fade > *:nth-child(7) { animation-delay: 360ms }
+}
+
+@keyframes orb-drift-1 {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33%       { transform: translate(40px, 30px) scale(1.1); }
+  66%       { transform: translate(-20px, 50px) scale(0.95); }
+}
+@keyframes orb-drift-2 {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  40%       { transform: translate(-50px, -30px) scale(1.08); }
+  70%       { transform: translate(30px, -20px) scale(0.92); }
+}
+@keyframes orb-drift-3 {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50%       { transform: translate(-40px, 40px) scale(1.12); }
+}
+@keyframes shimmer {
+  0%   { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50%       { opacity: 0.5; transform: scale(1.4); }
+}
+@keyframes roll-in {
+  from { opacity: 0; transform: translateY(-12px) scale(0.96); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes fade-up-item {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(14px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes scale-in {
+  from { opacity: 0; transform: scale(0.94); }
+  to   { opacity: 1; transform: scale(1); }
+}
+@keyframes number-roll {
+  from { opacity: 0; transform: translateY(-10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes gradient-shift {
+  0%   { background-position: 0% 50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.animate-fade-up    { animation: fade-up 0.45s cubic-bezier(0.25,0.1,0.25,1) both; }
+.animate-scale-in   { animation: scale-in 0.3s cubic-bezier(0.25,0.1,0.25,1) both; }
+.animate-number-roll{ animation: number-roll 0.4s cubic-bezier(0.25,0.1,0.25,1) both; }
+.animate-gradient   {
+  background-size: 200% 200%;
+  animation: gradient-shift 4s ease infinite;
+}
